@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Nombre — Portafolio</title>
+<style>
+  :root{
+    --bg:#0e0f12;
+    --surface:#16181d;
+    --surface-2:#1d2027;
+    --ink:#f2f3f5;
+    --muted:#9aa0aa;
+    --border:#262a33;
+    --accent:#7c5cff;
+    --accent-soft:rgba(124,92,255,.12);
+    --radius:14px;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(10px);
+    background:rgba(14,15,18,.75);
+    border-bottom:1px solid var(--border);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:700;letter-spacing:-.02em;font-size:18px}
+  .logo span{color:var(--accent)}
+  .nav-links{display:flex;gap:28px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--ink)}
+
+  /* ---------- Hero ---------- */
+  header.hero{padding:110px 0 72px}
+  .eyebrow{
+    font-family:var(--mono);font-size:13px;color:var(--accent);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px;
+  }
+  h1{font-size:clamp(40px,7vw,72px);line-height:1.05;letter-spacing:-.03em;max-width:15ch}
+  .hero-sub{color:var(--muted);font-size:clamp(17px,2.4vw,20px);max-width:52ch;margin-top:22px}
+  .cta-row{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+  .btn{
+    display:inline-block;padding:12px 22px;border-radius:10px;
+    font-weight:600;font-size:15px;transition:.18s ease;
+  }
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{opacity:.88}
+  .btn-ghost{border:1px solid var(--border);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--muted)}
+
+  /* ---------- Sections ---------- */
+  section{padding:72px 0;border-top:1px solid var(--border)}
+  .section-label{
+    font-family:var(--mono);font-size:13px;color:var(--muted);
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:40px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .section-label::after{content:"";flex:1;height:1px;background:var(--border)}
+
+  .lead{font-size:19px;color:var(--muted);max-width:60ch}
+  .lead strong{color:var(--ink)}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .about-copy p{color:var(--muted);margin-bottom:16px}
+  .about-copy p strong{color:var(--ink)}
+  .skills{display:flex;flex-wrap:wrap;gap:8px}
+  .skill{padding:7px 14px;border:1px solid var(--border);border-radius:999px;font-size:13.5px;color:var(--muted)}
+
+  /* ---------- Projects ---------- */
+  .projects{display:grid;gap:16px}
+  .project{
+    display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px 28px;transition:.18s ease;
+  }
+  .project:hover{background:var(--surface-2);transform:translateY(-2px)}
+  .project h3{font-size:19px;letter-spacing:-.01em;margin-bottom:6px}
+  .project p{color:var(--muted);font-size:15px}
+  .project-tags{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+  .project-tags span{font-family:var(--mono);font-size:12px;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:6px}
+  .project-year{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+  /* ---------- Experience ---------- */
+  .timeline{display:grid;gap:28px}
+  .exp{display:grid;grid-template-columns:180px 1fr;gap:24px}
+  .exp-date{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:4px}
+  .exp h3{font-size:17px;margin-bottom:2px}
+  .exp .role{color:var(--accent);font-size:14.5px;font-weight:600;margin-bottom:10px}
+  .exp p{color:var(--muted);font-size:15px}
+
+  /* ---------- Contact ---------- */
+  section.contact{padding-bottom:110px}
+  .contact-flex{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:space-between}
+  .contact-title{font-size:clamp(28px,4vw,38px);letter-spacing:-.02em;max-width:18ch}
+  .contact-links{display:flex;flex-direction:column;gap:14px;font-size:16px}
+  .contact-links a{color:var(--muted);display:inline-flex;align-items:center;gap:10px}
+  .contact-links a:hover{color:var(--ink)}
+  .contact-links .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+
+  footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media(max-width:760px){
+    .nav-links{display:none}
+    .about-grid,.project,.exp{grid-template-columns:1fr}
+    section{padding:56px 0}
+    header.hero{padding:84px 0 56px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">TU&nbsp;NOMBRE<span>.</span></a>
+    <div class="nav-links">
+      <a href="#sobre-mi">Sobre mí</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">Hola, soy</div>
+    <h1>Tu Nombre. Desarrollador de X.</h1>
+    <p class="hero-sub">
+      Breve descripción de quién eres: qué haces, en qué te especializas y el
+      tipo de proyectos o problemas que te entusiasman. Una o dos frases con impacto.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#contacto">Hablemos</a>
+      <a class="btn btn-ghost" href="#proyectos">Ver proyectos</a>
+    </div>
+  </div>
+</header>
+
+<section id="sobre-mi">
+  <div class="wrap">
+    <div class="section-label">Sobre mí</div>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p><strong>Párrafo uno.</strong> Cuenta tu historia profesional de forma
+        breve y directa: tu trayectoria, qué te motivó y dónde estás ahora.</p>
+        <p>Segundo párrafo: destaca tu enfoque, tu forma de trabajar y los
+        proyectos o tecnologías donde mejor te desenvolves.</p>
+        <p>Éste es un espacio de placeholders — reemplaza todo este texto con
+        tu historia real.</p>
+      </div>
+      <div class="skills">
+        <span class="skill">Tecnología 1</span>
+        <span class="skill">Tecnología 2</span>
+        <span class="skill">Tecnología 3</span>
+        <span class="skill">Tecnología 4</span>
+        <span class="skill">Tecnología 5</span>
+        <span class="skill">Tecnología 6</span>
+        <span class="skill">Tecnología 7</span>
+        <span class="skill">Tecnología 8</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <div class="section-label">Proyectos seleccionados</div>
+    <div class="projects">
+      <a class="project" href="#">
+        <div>
+          <h3>Nombre del proyecto 1</h3>
+          <p>Descripción breve del proyecto: qué resuelve, tu rol y el resultado.
+          Una o dos frases.</p>
+          <div class="project-tags">
+            <span>React</span><span>Node</span><span>PostgreSQL</span>
+          </div>
+        </div>
+        <span class="project-year">2025</span>
+      </a>
+
+      <a class="project" href="#">
+        <div>
+          <h3>Nombre del proyecto 2</h3>
+          <p>Descripción breve del proyecto: qué resuelve, tu rol y el resultado.
+          Una o dos frases.</p>
+          <div class="project-tags">
+            <span>Python</span><span>FastAPI</span><span>Docker</span>
+          </div>
+        </div>
+        <span class="project-year">2024</span>
+      </a>
+
+      <a class="project" href="#">
+        <div>
+          <h3>Nombre del proyecto 3</h3>
+          <p>Descripción breve del proyecto: qué resuelve, tu rol y el resultado.
+          Una o dos frases.</p>
+          <div class="project-tags">
+            <span>TypeScript</span><span>Next.js</span><span>AWS</span>
+          </div>
+        </div>
+        <span class="project-year">2024</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="section-label">Experiencia</div>
+    <div class="timeline">
+      <div class="exp">
+        <div class="exp-date">2023 — Presente</div>
+        <div>
+          <h3>Nombre de la empresa</h3>
+          <div class="role">Tu cargo</div>
+          <p>Resumen de tus responsabilidades y logros en este puesto, con
+          foco en impacto medible cuando sea posible.</p>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="exp-date">2021 — 2023</div>
+        <div>
+          <h3>Nombre de la empresa</h3>
+          <div class="role">Tu cargo</div>
+          <p>Resumen de tus responsabilidades y logros en este puesto.</p>
+        </div>
+      </div>
+      <div class="exp">
+        <div class="exp-date">2020 — 2021</div>
+        <div>
+          <h3>Nombre de la empresa</h3>
+          <div class="role">Tu cargo</div>
+          <p>Resumen de tus responsabilidades y logros en este puesto.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <div class="section-label">Contacto</div>
+    <div class="contact-flex">
+      <h2 class="contact-title">¿Tienes un proyecto en mente? Hablemos.</h2>
+      <div class="contact-links">
+        <a href="mailto:tu@email.com"><span class="dot"></span> tu@email.com</a>
+        <a href="https://github.com/tunombre"><span class="dot"></span> github.com/tunombre</a>
+        <a href="https://linkedin.com/in/tunombre"><span class="dot"></span> linkedin.com/in/tunombre</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Tu Nombre</span>
+    <span>Hecho con HTML, CSS y café.</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
